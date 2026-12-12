@@ -6,8 +6,8 @@ these via tokens and never hardcodes an absolute path.
 
 ## Paths
 
-- **Vault Path** (`vault_root`): `C:\Projects\KB`
-- **Content Path** (`content_root`): `C:\Projects\KB\Content`
+- **Vault Path** (`vault_root`): `C:\Projects\ContentOps`
+- **Content Path** (`content_root`): `C:\Projects\ContentOps\Content`
 - **Access Method** (`access_method`): filesystem
 
 > **`{vault_root}`** — your shared knowledge/identity folder. This plugin reads only your voice and
