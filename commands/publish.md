@@ -24,7 +24,7 @@ Buffer handles everything after scheduling — no `published` status needed in o
 - **`/preflight` has been run on the target week and reports no blockers.** Single-post approval does not cover cross-post failures (duplicate openers, repeated arguments) or conditions that changed after approval (stale news pegs, tenure claims that are no longer true). Do not push a week with open blockers. If preflight has not been run, run it first.
 - The current editorial calendar (e.g., `editorial-calendar-june-2026.md`) has posts with status `approved` and assigned dates
 - Corresponding draft files exist in `linkedin/drafts/`
-- `.env` has a valid `BUFFER_ACCESS_TOKEN`
+- The Buffer token is in the user's password manager, along with a wrapper script in their content folder (for example `scripts/publish-with-bw.sh`) that passes it to `buffer-publish.js` as `BUFFER_ACCESS_TOKEN`. **Never save the token to a `.env` or any other file.**
 
 ## Steps
 
@@ -64,8 +64,9 @@ Confirm? (go / cancel)
 
 For each post in the batch:
 
-1. Run: `node scripts/buffer-publish.js <file-path> --date <YYYY-MM-DD>T08:00:00-06:00`
-2. Capture the Buffer post ID from the output
+1. If `BUFFER_ACCESS_TOKEN` isn't set, don't run the script or ask for the token. Give the user one wrapper command to run in their own terminal, since it asks for their password manager's master password. Start it with `cd` to their content folder, and use the wrapper's batch mode if it has one: `./scripts/publish-with-bw.sh --batch <file-path> <YYYY-MM-DD>T08:00:00-06:00 ...`. Then wait for them to paste the output.
+   If the token is already set, run: `node scripts/buffer-publish.js <file-path> --date <YYYY-MM-DD>T08:00:00-06:00`
+2. Get the Buffer post ID from the output
 3. Display result inline:
 
 ```
@@ -98,6 +99,8 @@ For failed posts, leave status as `approved` so they can be retried.
 ```
 
 ## Buffer Script Reference
+
+These need `BUFFER_ACCESS_TOKEN` set. With a wrapper script, pass it the same arguments instead.
 
 ```bash
 # List connected channels
